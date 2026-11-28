@@ -1,18 +1,41 @@
 
     const {useEffect,useMemo,useState}=React;
-    const STORAGE_VERSION='2021-band2';
+    const legacyEdition = true;
+    const editionTitle = '2021 Proficiency Standard';
+    const STORAGE_VERSION = '2021-band2';
+    const storageKey = key => key;
+    const storeValue = (key, value) => localStorage.setItem(storageKey(key), value);
+    const importingLegacy = false;
+    const readValue = key => localStorage.getItem(importingLegacy ? key : storageKey(key));
     const countries=[['\u8d8a\u5357','Yu\u00e8n\u00e1n','Vietnam'],['\u6cf0\u56fd','T\u00e0igu\u00f3','Thailand'],['\u65e5\u672c','R\u00ecb\u011bn','Japan'],['\u97e9\u56fd','H\u00e1ngu\u00f3','South Korea'],['\u7f8e\u56fd','M\u011bigu\u00f3','United States'],['\u82f1\u56fd','Y\u012bnggu\u00f3','United Kingdom'],['\u6cd5\u56fd','F\u01cegu\u00f3','France'],['\u5fb7\u56fd','D\u00e9gu\u00f3','Germany'],['\u52a0\u62ff\u5927','Ji\u0101n\u00e1d\u00e0','Canada'],['\u6fb3\u5927\u5229\u4e9a','\u00c0od\u00e0l\u00ecy\u00e0','Australia'],['\u5370\u5ea6','Y\u00ecnd\u00f9','India'],['\u65b0\u52a0\u5761','X\u012bnji\u0101p\u014d','Singapore']].map(([hanzi,pinyin,meaning])=>({id:'country-'+hanzi,hanzi,pinyin,meaning,type:'country',band:0}));
-    const seed=[...countries,...(window.HSK1_DATA||[]),...(window.HSK2_DATA||[]),...(window.HSK3_DATA||[])];
-    const oldVersion=['2021','2021-band2'].includes(localStorage.getItem('hanamiDatasetVersion'));
-    const oldWords=(()=>{try{return JSON.parse(localStorage.getItem('hanamiWords')||'null')}catch{return null}})();
-    const seedIds=new Set(seed.map(w=>w.id));
-    const initialWords=oldVersion&&oldWords?[...seed,...oldWords.filter(w=>!seedIds.has(w.id)&&!String(w.id).startsWith('country-?'))]:seed;
-    const readSet=key=>{try{return new Set(oldVersion?JSON.parse(localStorage.getItem(key)||'[]'):[])}catch{return new Set()}};
+    const legacyCards = [...window.HSK1_DATA, ...window.HSK2_DATA, ...window.HSK3_DATA];
+    const examCards = [];
+    const seed = [...countries, ...legacyCards];
+    const oldVersion = [STORAGE_VERSION, '2021', '2021-band2'].includes(readValue('hanamiDatasetVersion'));
+    const readArray = key => {
+      try {
+        const value = JSON.parse(readValue(key));
+        return Array.isArray(value) ? value : [];
+      } catch { return []; }
+    };
+    const builtInIds = new Set([...legacyCards, ...countries].map(word => word.id));
+    const customWords = oldVersion ? readArray('hanamiWords').filter(word =>
+      word && word.id && !builtInIds.has(word.id) && !String(word.id).startsWith('country-?')) : [];
+    const initialWords = [...seed, ...customWords];
+    const availableIds = new Set(initialWords.map(word => word.id));
+    const migratedIds = new Map();
+    if (importingLegacy) {
+      for (const word of examCards) {
+        for (const id of word.legacyIds || []) migratedIds.set(id, word.id);
+      }
+    }
+    const readSet = key => new Set((oldVersion ? readArray(key) : [])
+      .map(id => migratedIds.get(id) || id).filter(id => availableIds.has(id)));
     const todayKey=()=>{const date=new Date();return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')};
     const dayGap=(from,to)=>{if(!from||!to)return Infinity;const start=Date.parse(from+'T00:00:00Z'),end=Date.parse(to+'T00:00:00Z');return Number.isFinite(start)&&Number.isFinite(end)?Math.round((end-start)/86400000):Infinity};
-    const startingReviewed=oldVersion&&localStorage.getItem('hanamiTodayDate')===todayKey()?Number(localStorage.getItem('hanamiToday')||0):0;
-    const startingStreak=oldVersion?Number(localStorage.getItem('hanamiStreak')||0):0;
-    const startingLastStudy=oldVersion?localStorage.getItem('hanamiLastStudy')||'':'';
+    const startingReviewed=oldVersion&&readValue('hanamiTodayDate')===todayKey()?Number(readValue('hanamiToday')||0):0;
+    const startingStreak=oldVersion?Number(readValue('hanamiStreak')||0):0;
+    const startingLastStudy=oldVersion?readValue('hanamiLastStudy')||'':'';
     const dateLabel=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
 
     const levelLabel = level => Number(level) === 0 ? 'Countries' : `HSK ${level}`;
@@ -48,7 +71,7 @@
 
       const buildStudyDeck=(source=studySource,b=band,done=new Set())=>words.filter(w=>+w.band===+b&&(source==='new'?!known.has(w.id):source==='saved'?saved.has(w.id):source==='learned'?known.has(w.id):true)&&!done.has(w.id)).slice(0,10);
 
-      useEffect(()=>{localStorage.setItem('hanamiDatasetVersion',STORAGE_VERSION);localStorage.setItem('hanamiWords',JSON.stringify(words));localStorage.setItem('hanamiSaved',JSON.stringify([...saved]));localStorage.setItem('hanamiKnown',JSON.stringify([...known]));localStorage.setItem('hanamiToday',String(reviewed));localStorage.setItem('hanamiTodayDate',todayKey());localStorage.setItem('hanamiStreak',String(streak));localStorage.setItem('hanamiLastStudy',lastStudy)},[words,saved,known,reviewed,streak,lastStudy]);
+      useEffect(()=>{storeValue('hanamiWords',JSON.stringify(words.filter(word => !builtInIds.has(word.id))));storeValue('hanamiSaved',JSON.stringify([...saved]));storeValue('hanamiKnown',JSON.stringify([...known]));storeValue('hanamiToday',String(reviewed));storeValue('hanamiTodayDate',todayKey());storeValue('hanamiStreak',String(streak));storeValue('hanamiLastStudy',lastStudy);storeValue('hanamiDatasetVersion',STORAGE_VERSION)},[words,saved,known,reviewed,streak,lastStudy]);
       useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),2100);return()=>clearTimeout(id)},[toast]);
       useEffect(()=>{setPageSize(30)},[query,filter,listBand]);
 
@@ -99,12 +122,13 @@
             <a href="#study">Study cards</a>
             <a href="#vocabulary" onClick={()=>setFilter('all')}>Vocabulary</a>
             <a href="#vocabulary" onClick={()=>setFilter('saved')}>Saved words</a>
+            <a href="grammar.html">Grammar</a>
           </nav>
         </header>
         <main className="main" id="overview">
           <section className="hero">
             <div className="hero-copy">
-              <span className="eyebrow">HSK vocabulary · {dateLabel}</span>
+              <span className="eyebrow">{editionTitle} · {dateLabel}</span>
               <h1>Chinese study room</h1>
               <div className="hero-actions">
                 <a className="start-practice" href="#study">Start practice <span aria-hidden="true">→</span></a>
@@ -129,9 +153,9 @@
           <section className="panel vocabulary-panel" id="vocabulary"><div className="vocab-head"><h2 className="list-title">Your vocabulary <span className="title-count">{filtered.length.toLocaleString()} words</span></h2><div className="filters"><label className="search-wrap"><span className="search-icon">⌕</span><input className="search" type="search" placeholder="Search words..." value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search vocabulary"/></label><select className="filter-select" aria-label="Filter by HSK band" value={listBand} onChange={e=>setListBand(e.target.value)}><option value="all">All collections</option><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="countries">Countries</option></select><button className={`filter-btn ${filter==='all'?'active':''}`} onClick={()=>setFilter('all')}>All</button><button className={`filter-btn ${filter==='saved'?'active':''}`} onClick={()=>setFilter('saved')}>☆ Saved</button><button className={`filter-btn ${filter==='learned'?'active':''}`} onClick={()=>setFilter('learned')}>✓ Learned</button><label className="import-label" title="Import CSV or JSON">＋ Import<input type="file" accept=".csv,.json,.txt" onChange={importWords}/></label></div></div>
             <div className="table-wrap"><div className="word-row header"><span>WORD</span><span>MEANING</span><span>WRITE</span><span>LEVEL · TYPE</span><span></span><span></span></div>{visible.map(w=><div className="word-row" key={w.id}><div className="word-cell"><span className="word-zh" lang="zh-Hans">{w.hanzi}</span><span className="word-py">{w.pinyin}</span><button className="study-word" type="button" aria-label={`Study ${w.hanzi}`} onClick={()=>studyWord(w)}>Study →</button></div><span className="word-meaning">{w.meaning} {known.has(w.id)&&<span className="learned-tag">· ✓ Learned</span>}</span><button className="write-btn" type="button" aria-label={`Practice writing ${w.hanzi}`} title="Show stroke order" onClick={()=>window.showStrokeGuide(w.hanzi)}>✎ Write</button><span className="word-level">{levelLabel(w.band)} · {w.type||'word'}</span><button className="speak-btn" type="button" aria-label={`Play pronunciation for ${w.hanzi}`} title="Play pronunciation" onClick={()=>say(w)}>◖))</button><button className={`save-btn ${saved.has(w.id)?'saved':''}`} aria-label={saved.has(w.id)?`Unsave ${w.hanzi}`:`Save ${w.hanzi}`} onClick={()=>toggleSave(w.id)}>{saved.has(w.id)?'★':'☆'}</button></div>)}{!visible.length&&<div className="empty">No words found. Try another search or filter.</div>}</div>
             {filtered.length>visible.length&&<button className="btn load-more" onClick={()=>setPageSize(n=>n+50)}>Show more words · {filtered.length-visible.length} remaining</button>}
-            <div className="list-footer"><span>HSK 3.0 · 2021 STANDARD · BANDS 1–3 · {words.length.toLocaleString()} WORDS</span><button className="link-button" onClick={exportWords}>Export CSV ↓</button></div>
+            <div className="list-footer"><span>{editionTitle} · LEVELS 1–3 · {legacyEdition ? legacyCards.length.toLocaleString() : examCards.length.toLocaleString()} SYLLABUS ENTRIES</span><button className="link-button" onClick={exportWords}>Export CSV ↓</button></div>
           </section>
-          <p className="credits">NHƯ HÒA · HSK VOCABULARY<br/>Vocabulary: <a href="https://github.com/ayman-ezz/hsk-3.0-word-list" target="_blank" rel="noreferrer">HSK University HSK 3.0 Bands 1–2</a>, CC BY 4.0 · based on standard GF 0025-2021<br/>Band 2 English glosses: <a href="https://github.com/LightChinese/HSK-3.0-words-list" target="_blank" rel="noreferrer">Mani's HSK 3.0 list</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, using CC-CEDICT; Band 3 English glosses: <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noreferrer">CC-CEDICT</a>, CC BY-SA 4.0</p>
+          {legacyEdition ? <p className="credits">NHƯ HÒA · HSK VOCABULARY<br/>Vocabulary: <a href="https://github.com/ayman-ezz/hsk-3.0-word-list" target="_blank" rel="noreferrer">HSK University HSK 3.0 Bands 1–2</a>, CC BY 4.0 · based on standard GF 0025-2021<br/>Band 2 English glosses: <a href="https://github.com/LightChinese/HSK-3.0-words-list" target="_blank" rel="noreferrer">Mani's HSK 3.0 list</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, using CC-CEDICT; Band 3 English glosses: <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noreferrer">CC-CEDICT</a>, CC BY-SA 4.0</p> : <p className="credits"><a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noreferrer">Official HSK exam syllabus</a> · November 2025 · English study glosses by this app<br/>Level 1 · 300 entries · Level 2 · 200 additional · Level 3 · 500 additional</p>}
         </main><div className={`toast ${toast?'show':''}`} role="status" aria-live="polite">{toast}</div></div>
     }
     function Stat({label,value,detail,icon}){return <div className="stat-card"><div className="stat-head"><span>{label}</span><span className="stat-icon">{icon}</span></div><div className="stat-value">{value} <small>{detail}</small></div></div>}

@@ -1,0 +1,11 @@
+Grammar teaching content and adapted lesson data in hsk-grammar-data.js are from HanPit by Giacomo Manfucci (ManfuG), licensed under the MIT License.
+
+Source: https://github.com/ManfuG/HanPit
+Imported revision: fb8d3b0d4e0ff74a9ab890c6edb26974d95f401d
+Upstream lesson files: public/data/grammar-level-1.json, grammar-level-2.json, grammar-level-3.json
+Upstream lesson README: public/data/README.md
+The lesson data is based on GF0025-2021 and is not an official English translation.
+
+This app adapts the upstream lesson records for its existing HSK grammar interface.
+See HANPIT-LICENSE.txt for the full MIT license.
+See HANPIT-THIRD-PARTY-NOTICES.txt for retained notices from the upstream project.

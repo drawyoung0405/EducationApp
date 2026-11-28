@@ -97,3 +97,58 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:700px){.grammar-hero::after{right:80px;top:-35px;font-size:180px}.grammar-level-counts{padding:10px 12px}}
 @media(max-width:700px){.grammar-header{height:62px;padding:0 15px}.grammar-main{padding:22px 12px 34px}.grammar-hero{align-items:flex-start;flex-direction:column;margin-bottom:14px;padding:20px 19px;border-radius:16px}.grammar-level-counts{width:100%;justify-content:space-around;padding-top:6px}.grammar-toolbar{grid-template-columns:auto 1fr;gap:8px 10px;padding:14px}.grammar-search-label{grid-column:1}.grammar-toolbar input{grid-column:2}.grammar-tabs{padding:10px 12px}.grammar-view-heading{align-items:flex-start;padding:15px 15px 9px}.grammar-lesson{margin:0 7px}.grammar-lesson summary{padding:12px 8px}.lesson-content{padding:4px 8px 17px}.grammar-practice-view{padding:18px 14px 22px}.practice-heading{gap:10px}.practice-heading h2{font-size:17px}.practice-question{padding:15px}.grammar-footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Match the vocabulary studio's expressive jade and cinnabar palette. */
+:root{--paper:#f3f1e9;--card:#fffefa;--ink:#1e352c;--muted:#63776a;--line:#dfe4d8;--green:#285c42;--green-pale:#e8f1e6;--shadow:0 16px 38px rgba(34,58,43,.085)}
+body{background:radial-gradient(ellipse at 7% 18%,rgba(244,220,194,.28),transparent 27rem),radial-gradient(ellipse at 93% 0%,rgba(202,222,197,.48),transparent 34rem),var(--paper)}
+.grammar-header{border-bottom-color:#d7dfd3;background:rgba(249,248,241,.92);box-shadow:0 6px 24px rgba(30,53,44,.045)}
+.grammar-brand-mark{border-radius:12px 12px 12px 4px;background:linear-gradient(145deg,#c46b49,#93452f);box-shadow:0 7px 16px rgba(147,69,47,.2)}
+.back-vocabulary{border-color:#e5d2c2;background:#fff8f0;color:#8a4d35}
+.back-vocabulary:hover{border-color:#d6ad92;background:#fff2e7}
+.grammar-main{max-width:1120px;padding-top:36px}
+.grammar-hero{min-height:202px;padding:32px 36px;border-color:#244c36;border-radius:22px;background:radial-gradient(ellipse at 0% 100%,rgba(167,115,68,.2),transparent 42%),linear-gradient(125deg,#1d4030 0%,#28533b 52%,#193d30 100%);box-shadow:0 22px 50px rgba(29,64,48,.18)}
+.grammar-hero:after{content:'學';right:180px;top:-50px;color:rgba(242,228,195,.055);font-size:270px}
+.grammar-eyebrow{color:#e3c98e}
+.grammar-hero h1{color:#fff7e8;font-size:clamp(32px,4vw,45px)}
+.grammar-hero>div>p:last-child{color:#d0dbcc}
+.grammar-level-counts{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#d3decf;box-shadow:0 8px 22px rgba(9,25,15,.12)}
+.grammar-level-counts b{color:#f3ddb0}
+.grammar-workspace{border-color:#dfe4d8;border-radius:19px;background:#fffefa;box-shadow:0 18px 44px rgba(37,54,39,.09)}
+.grammar-toolbar{background:linear-gradient(110deg,#fffefa,#f7f8f2)}
+.grammar-toolbar label{color:#4f6654}
+.grammar-toolbar select,.grammar-toolbar input{border-color:#dce4d8;border-radius:10px;background:#fffefa}
+.grammar-tabs{background:#f9faf6}
+.grammar-tabs button{border-radius:10px}
+.grammar-tabs button.selected{border-color:#c8d8c3;background:linear-gradient(135deg,#eaf2e7,#f1f5ec);color:#285b3e;box-shadow:inset 0 -2px #6c9563}
+.grammar-view-heading{padding-top:21px}
+.grammar-view-heading h2{color:#284432;font-size:20px}
+.grammar-lesson{border-bottom-color:#edf0e8}
+.grammar-lesson summary{min-height:72px;border-radius:12px;transition:background .16s ease}
+.grammar-lesson summary:hover{background:#f6f8f2}
+.grammar-lesson summary strong{color:#2c4935;font-size:15px}
+.grammar-lesson summary small{color:#7a887b}
+.grammar-lesson[open]{border-color:#e7ddce;background:#fffefa;box-shadow:0 10px 26px rgba(57,68,45,.08)}
+.lesson-content section{background:#f7f8f3}
+.lesson-content section:first-child{border-left-color:#c46b49;background:#fbf5ed}
+.lesson-content h3{color:#485d49}
+.pattern-chip{border:1px solid #e6e3d8;border-radius:9px;background:#f2f4eb;color:#324b38}
+.lesson-example{border-color:#e8ece4;background:#fffefa}
+.example-hanzi{color:#28563c}
+.example-translation{color:#465b4b}
+.learned-button{border-color:#dbe4d8;border-radius:10px;background:#fffefa;color:#315e40}
+.learned-button:hover,.learned-button.done{border-color:#bcd1b8;background:#eaf2e7;color:#285b3e}
+.practice-progress{height:8px;background:#e8eee5}
+.practice-progress span{background:linear-gradient(90deg,#a8c682,#3d7950)}
+.practice-question{border-color:#dce4d8;border-radius:16px;background:linear-gradient(145deg,#fffefa,#f7f8f3);box-shadow:0 12px 28px rgba(37,54,39,.08)}
+.practice-heading h2{color:#294431}
+.practice-explanation{color:#405747;line-height:1.8}
+.question-prompt{color:#86503a}
+.answer-option{border-color:#dfe5db;border-radius:11px;background:#fffefa;color:#344b39}
+.answer-option:hover{border-color:#a9c29f;background:#f3f7ef}
+.answer-option.correct{border-color:#83aa78;background:#edf5e9;color:#315b39}
+.answer-option.incorrect{border-color:#cf9a83;background:#fcf1ea;color:#874a35}
+.practice-navigation button{border-radius:10px}
+.practice-navigation button.next-question{border-color:#285c42;background:linear-gradient(135deg,#3e7952,#285b3f);box-shadow:0 6px 14px rgba(40,92,66,.18)}
+.grammar-footer{color:#7b887b}
+.grammar-footer a{color:#96563b}
+@media(max-width:700px){.grammar-main{padding-top:20px}.grammar-hero{min-height:0;padding:23px 20px;border-radius:17px}.grammar-hero:after{right:80px;top:-28px;font-size:190px}.grammar-level-counts{border-radius:12px}.grammar-workspace{border-radius:15px}}

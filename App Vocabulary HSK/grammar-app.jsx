@@ -29,7 +29,7 @@ function GrammarApp(){
   const continueLesson=()=>{if(!resumeLesson)return;const target=document.getElementById(`grammar-lesson-${resumeLesson.id}`);if(!target)return;target.open=true;target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.querySelector('summary')?.focus()};
 
   return <div className="grammar-app">
-    <header className="grammar-header"><a className="grammar-brand" href="index.html"><span className="grammar-brand-mark">和</span><span><strong>Như Hòa</strong><small>HSK STUDY STUDIO</small></span></a><a className="back-vocabulary" href="index.html">← Vocabulary</a></header>
+    <header className="grammar-header"><a className="grammar-brand" href="index.html"><span className="grammar-brand-mark">和</span><span><strong>Võ Như Hòa</strong><small>HSK STUDY STUDIO</small></span></a><a className="back-vocabulary" href="index.html">← Vocabulary</a></header>
     <main className="grammar-main">
       <section className="grammar-hero"><div><p className="grammar-eyebrow">HSK 3.0 · HSK 1 TO 3</p><h1>Chinese grammar</h1><p>Learn one pattern, see it in a sentence, then check what you remember.</p></div><div className="grammar-level-counts"><span><b>48</b> HSK 1</span><span><b>81</b> HSK 2</span><span><b>81</b> HSK 3</span></div></section>
       <section className="grammar-workspace" aria-label="Grammar lessons and practice">

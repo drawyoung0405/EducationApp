@@ -152,3 +152,60 @@ body{background:radial-gradient(ellipse at 7% 18%,rgba(244,220,194,.28),transpar
 .grammar-footer{color:#7b887b}
 .grammar-footer a{color:#96563b}
 @media(max-width:700px){.grammar-main{padding-top:20px}.grammar-hero{min-height:0;padding:23px 20px;border-radius:17px}.grammar-hero:after{right:80px;top:-28px;font-size:190px}.grammar-level-counts{border-radius:12px}.grammar-workspace{border-radius:15px}}
+
+/* Match the vocabulary study room with the same local garden artwork. */
+.grammar-hero {
+  background:
+    linear-gradient(90deg, rgba(25, 57, 42, .98) 0%, rgba(29, 64, 48, .92) 43%, rgba(29, 64, 48, .42) 100%),
+    url("temple-garden.png") center 53% / cover;
+}
+.grammar-hero > div { position: relative; z-index: 1; }
+.grammar-level-counts { position: relative; z-index: 1; }
+.grammar-tabs button, .grammar-mode-switch button { min-height: 44px; }
+.grammar-lesson summary { min-height: 72px; }
+.grammar-toolbar select, .grammar-toolbar input { min-height: 44px; }
+.grammar-library-intro, .grammar-footer { color: #5f6f61; }
+@media(max-width:700px) {
+  .grammar-hero {
+    background:
+      linear-gradient(90deg, rgba(25, 57, 42, .93), rgba(29, 64, 48, .64)),
+      url("temple-garden.png") center 55% / cover;
+  }
+  .grammar-toolbar { grid-template-columns: minmax(82px, auto) minmax(0, 1fr); }
+  .grammar-footer { flex-wrap: wrap; }
+}
+
+.grammar-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 4px 22px 12px;
+  padding: 14px 16px;
+  border: 1px solid #e4e8dc;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #f5f7f0, #fbf8ef);
+}
+.grammar-resume-copy { display: grid; flex: 1; gap: 5px; min-width: 0; }
+.grammar-resume-label { color: #718174; font: 10px 'DM Mono', monospace; letter-spacing: .55px; }
+.grammar-resume-copy strong { color: #2e4935; font-size: 13px; }
+.grammar-resume-track { height: 6px; max-width: 310px; overflow: hidden; border-radius: 99px; background: #e4e9df; }
+.grammar-resume-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a8c682, #3d7950); }
+.grammar-resume-button {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #285c42;
+  border-radius: 10px;
+  background: #285c42;
+  color: #fffefa;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.grammar-resume-button:hover { background: #214e36; }
+.grammar-lesson { scroll-margin-top: 24px; }
+@media(max-width:700px) {
+  .grammar-resume { align-items: stretch; flex-direction: column; gap: 10px; margin: 4px 12px 12px; padding: 13px; }
+  .grammar-resume-track { max-width: none; }
+  .grammar-resume-button { width: 100%; }
+}

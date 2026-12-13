@@ -896,3 +896,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .quiz-exam-actions .quiz-submit, .quiz-exam-actions .quiz-skip { flex: 1; }
   .quiz-section-results { grid-template-columns: 1fr; }
 }
+
+.quiz-exam-sections-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quiz-section-results-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quiz-section-badge.writing { background: #f1f3ed; color: #52674f; }
+.quiz-writing-task,
+.quiz-writing-entry { margin: 0 0 18px; padding: 18px; border: 1px solid #e2e8dc; border-radius: 10px; background: #f6f7f0; }
+.quiz-writing-pinyin { margin: 0 0 10px; color: #607060; font-size: 14px; }
+.quiz-writing-pinyin strong { color: #2d5038; font: 18px 'DM Mono', monospace; }
+.quiz-writing-stem { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 64px; color: #2e4c37; font: 34px/1.3 'Noto Serif SC', var(--serif); }
+.quiz-writing-gap { display: inline-grid; min-width: 50px; min-height: 50px; place-items: center; border: 1px dashed #799276; border-radius: 7px; background: #fffefa; color: #648067; }
+.quiz-writing-task > p:last-child { margin: 12px 0 0; color: #69776c; font-size: 13px; }
+.quiz-writing-entry .quiz-prompt { margin-bottom: 10px; font-size: clamp(20px, 2.5vw, 26px); overflow-wrap: anywhere; }
+.quiz-writing-entry label { display: block; margin-bottom: 7px; color: #536756; font-size: 13px; font-weight: 600; }
+.quiz-writing-input { width: min(220px, 100%); min-height: 56px; padding: 8px 14px; border: 1px solid #cfdacb; border-radius: 8px; background: #fffefa; color: #294b33; font: 28px 'Noto Serif SC', serif; }
+.quiz-writing-input:focus-visible { outline: 3px solid #7c9d78; outline-offset: 2px; }
+.quiz-writing-hint { margin: 9px 0 0; color: #728074; font-size: 12px; line-height: 1.5; }
+.quiz-choice,
+.quiz-audio-button,
+.quiz-exam-actions button { cursor: pointer; }
+@media (max-width: 760px) {
+  .quiz-exam-sections-three,
+  .quiz-section-results-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .quiz-writing-task,
+  .quiz-writing-entry { padding: 14px; }
+  .quiz-writing-stem { font-size: 29px; }
+}

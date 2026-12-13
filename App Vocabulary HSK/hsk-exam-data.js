@@ -1,4 +1,5 @@
 /* HSK Examination Syllabus, November 2025, vocabulary entries 1-1000. English study glosses are editorial. */
+/* Source: Chinese Test Service Website / Center for Language Education and Cooperation, HSK Syllabus (published 2025-11; effective 2026-07): https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf . Site legal notice: https://www.chinesetest.cn/legal-notice . No open license is stated in the source; keep source attribution with reuse. */
 window.HSK_EXAM_DATA = [
 {"id":"hsk-exam25-1","hanzi":"爱","pinyin":"ài","meaning":"to love; love","type":"动","band":1,"legacyIds":["hsk2021-1"]},
 {"id":"hsk-exam25-2","hanzi":"八","pinyin":"bā","meaning":"eight","type":"数","band":1,"legacyIds":["hsk2021-3"]},

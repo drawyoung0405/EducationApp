@@ -364,21 +364,6 @@
       window.speechSynthesis.speak(utterance);
     };
 
-    const beginAgain = () => {
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      finishedRef.current = false;
-      setQuestions([]);
-      setAnswers([]);
-      setQuestionIndex(0);
-      setSelectedChoice("");
-      setResult(null);
-      setDeadline(0);
-      setAiAnalysis("");
-      setAiMessage("");
-      setAiStatus("idle");
-      setNotice("");
-    };
-
     useEffect(() => {
       if (!testActive) return undefined;
       const timer = window.setInterval(() => setClockNow(Date.now()), 1000);
@@ -619,7 +604,7 @@
             h("h3", null, result.score >= 80 ? "Bạn đang làm khá vững" : result.score >= 60 ? "Nền tảng đang hình thành" : "Mình đã tìm ra phần cần ôn"),
             h("p", null, "Đúng " + result.correct + " trên " + QUESTION_COUNT + " câu. Đây là phần trăm bài luyện, không phải điểm thi HSK chính thức.")
           ),
-          h("button", { className: "btn quiz-restart", type: "button", onClick: beginAgain }, "Làm bài khác")
+          h("button", { className: "btn btn-primary quiz-restart", type: "button", onClick: startTest }, "Làm đề khác")
         ),
         h("div", { className: "quiz-section-results" + (LEVEL === 2 ? " quiz-section-results-three" : "") }, result.sectionStats.map((item) =>
           h("article", { className: "quiz-section-result", key: item.section },

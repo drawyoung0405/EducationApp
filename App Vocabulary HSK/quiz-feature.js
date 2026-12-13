@@ -340,7 +340,7 @@
       h("div", { className: "quiz-heading" },
         h("div", null,
           h("span", { className: "quiz-kicker" }, "HSK 3.0 · ĐỀ CƯƠNG 11/2025"),
-          h("h2", { id: "quiz-title" }, "Bài luyện HSK 1"),
+          h("h1", { id: "quiz-title" }, "Bài luyện HSK 1"),
           h("p", null, "40 câu theo bố cục 20 câu nghe và 20 câu đọc, tối đa 35 phút. Từ vựng lấy từ đề cương mới; câu hỏi và giọng đọc được ứng dụng tạo, không phải đề thi chính thức.")
         ),
         h("span", { className: "quiz-mark", "aria-hidden": "true" }, "測")

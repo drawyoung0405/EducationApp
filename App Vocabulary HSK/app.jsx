@@ -122,6 +122,7 @@
             <a href="#study">Study cards</a>
             <a href="#vocabulary" onClick={()=>setFilter('all')}>Vocabulary</a>
             <a href="#vocabulary" onClick={()=>setFilter('saved')}>Saved words</a>
+            <a href="hsk1-test.html">HSK 1 Test</a>
             <a href="grammar.html">Grammar</a>
           </nav>
         </header>

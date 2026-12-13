@@ -2,7 +2,7 @@
 
 The test uses the vocabulary in `hsk-exam-data.js` for HSK 1 (300 entries), from the Chinese Test Service Website's syllabus published in November 2025 and effective July 2026. The app creates original multiple-choice practice prompts and uses the browser's Chinese speech synthesis for the listening section; it does not include official exam questions or recordings. The English glosses are editorial. The source website does not state an open license; the source and its attribution notice are recorded in the data file and shown in the quiz.
 
-The 40-question practice test (20 listening, 20 reading) and local scoring work on the static page. To enable AI feedback, deploy this app to Vercel so `api/analyze-quiz.js` runs as a server function, then set this environment variable:
+The 40-question practice test (20 listening, 20 reading) is on the standalone `hsk1-test.html` page. Local scoring works without a server. To enable AI feedback, deploy this app to Vercel so `api/analyze-quiz.js` runs as a server function, then set this environment variable:
 
 - `OPENAI_API_KEY` — an OpenAI API key. Keep it in Vercel's server environment; do not add it to browser files.
 
